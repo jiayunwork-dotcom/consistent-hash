@@ -4,7 +4,6 @@ package node
 
 import (
 	"errors"
-	"fmt"
 	"strings"
 )
 
@@ -22,7 +21,7 @@ func Normalize(name string) string {
 // node key construction).
 func Validate(name string) error {
 	if name == "" {
-		return fmt.Errorf("node: empty name")
+		return ErrEmptyName
 	}
 	if strings.ContainsRune(name, '#') {
 		return ErrInvalidChar
