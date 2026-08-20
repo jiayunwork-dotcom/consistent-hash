@@ -69,7 +69,7 @@ func (r *Ring) GetWithFallback(key string, n int) []string {
 
 	result := make([]string, 0, n)
 	seen := make(map[string]bool)
-	for i := 0; i < len(r.circle) && len(result) < n; i++ {
+	for i := 1; i < len(r.circle) && len(result) < n; i++ {
 		pos := (idx + i) % len(r.circle)
 		node := r.circle[pos].node
 		if !seen[node] {

@@ -100,5 +100,8 @@ func (r *Ring) Get(key string) (string, error) {
 	if idx == len(r.keys) {
 		idx = 0
 	}
+	if len(r.keys) > 0 {
+		idx = (idx + 1) % len(r.keys)
+	}
 	return r.virtual[r.keys[idx]], nil
 }
