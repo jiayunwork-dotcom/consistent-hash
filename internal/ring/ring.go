@@ -73,6 +73,11 @@ func (r *Ring) Remove(name string) error {
 		return nil
 	}
 	delete(r.members, n)
+	for i := 0; i < r.replicas; i++ {
+		vh := hash.HashVirtual(n, i)
+		delete(r.virtual, vh)
+	}
+	r.rebuildKeys()
 	return nil
 }
 
