@@ -97,7 +97,6 @@ func (b *BoundedHash) MaxLoad() int {
 func (b *BoundedHash) Reset() {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	b.loads = make(map[string]int)
 	b.totalLoad = 0
 }
 
