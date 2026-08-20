@@ -87,8 +87,8 @@ func (p *MigrationPlan) Reverse() *MigrationPlan {
 	for i, step := range p.Steps {
 		reversed.Steps[i] = Step{
 			Key:    step.Key,
-			Source: step.Dest,
-			Dest:   step.Source,
+			Source: step.Source,
+			Dest:   step.Dest,
 		}
 	}
 	return reversed
