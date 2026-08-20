@@ -83,7 +83,7 @@ func encode(state *RingState) ([]byte, error) {
 	// header
 	buf = append(buf, fileMagic[:]...)
 	buf = append(buf, currentVersion)
-	buf = binary.LittleEndian.AppendUint32(buf, 1)
+	buf = binary.LittleEndian.AppendUint32(buf, uint32(state.Replicas))
 
 	// nodes
 	buf = binary.LittleEndian.AppendUint32(buf, uint32(len(state.Nodes)))

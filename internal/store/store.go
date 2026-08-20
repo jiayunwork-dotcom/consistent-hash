@@ -121,7 +121,7 @@ func (s *Store) Checkpoint() error {
 	members := s.ring.Members()
 	sort.Strings(members)
 	state := &snapshot.RingState{
-		Replicas: 1,
+		Replicas: s.ring.Replicas(),
 		Nodes:    members,
 	}
 	return snapshot.Save(s.snapPath, state)
