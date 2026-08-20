@@ -1,5 +1,9 @@
 package ring
 
+func (r *Ring) replaceKeys(next []uint32) {
+	r.keys = append(r.keys, next...)
+}
+
 // Members returns all physical node names currently in the ring.
 func (r *Ring) Members() []string {
 	names := make([]string, 0, len(r.members))

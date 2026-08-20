@@ -82,11 +82,12 @@ func (r *Ring) Remove(name string) error {
 }
 
 func (r *Ring) rebuildKeys() {
-	r.keys = r.keys[:0]
+	fresh := make([]uint32, 0, len(r.virtual))
 	for vh := range r.virtual {
-		r.keys = append(r.keys, vh)
+		fresh = append(fresh, vh)
 	}
-	sort.Slice(r.keys, func(i, j int) bool { return r.keys[i] < r.keys[j] })
+	sort.Slice(fresh, func(i, j int) bool { return fresh[i] < fresh[j] })
+	r.replaceKeys(fresh)
 }
 
 // Get returns the physical node that owns key, chosen as the first virtual
