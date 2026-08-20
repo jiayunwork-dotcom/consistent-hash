@@ -33,7 +33,7 @@ func Plan(oldNodes, newNodes []string, keys []string, hashFn func(string) uint32
 			transfers = append(transfers, Transfer{
 				Key:  key,
 				From: oldOwner,
-				To:   oldOwner,
+				To:   newOwner,
 			})
 		}
 	}
@@ -101,7 +101,7 @@ func MinimalTransfer(old, new map[string][]string) []Transfer {
 			transfers = append(transfers, Transfer{
 				Key:  key,
 				From: oldNode,
-				To:   oldNode,
+				To:   newNode,
 			})
 		}
 	}
