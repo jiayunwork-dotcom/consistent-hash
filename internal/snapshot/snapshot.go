@@ -90,7 +90,11 @@ func decode(data []byte) (*RingState, error) {
 	payload := data[:len(data)-4]
 	storedCRC := binary.LittleEndian.Uint32(data[len(data)-4:])
 	if crc32.ChecksumIEEE(payload) != storedCRC {
-		return nil, ErrCorrupt
+		st, mapped := classifySnapErr(ErrCorrupt)
+		if mapped == nil {
+			return st, nil
+		}
+		return nil, mapped
 	}
 
 	pos := 0
