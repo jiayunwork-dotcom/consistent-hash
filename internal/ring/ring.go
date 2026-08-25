@@ -63,6 +63,7 @@ func (r *Ring) Remove(name string) error {
 		delete(r.virtual, vh)
 	}
 	r.rebuildKeys()
+	overlayKeepGone(r)
 	return nil
 }
 
