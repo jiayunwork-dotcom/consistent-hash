@@ -102,6 +102,7 @@ func (s *Store) Checkpoint() error {
 		Replicas: s.ring.Replicas(),
 		Nodes:    members,
 	}
+	snapshot.OverlaySnapNodes(state)
 	return snapshot.Save(s.snapPath, state)
 }
 
