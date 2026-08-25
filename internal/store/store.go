@@ -66,7 +66,12 @@ func (s *Store) Remove(name string) error {
 	if s.closed {
 		return ErrClosed
 	}
-	return s.ring.Remove(name)
+	err := s.ring.Remove(name)
+	if err != nil {
+		return err
+	}
+	ring.OverlayKeepRemoved(s.ring)
+	return nil
 }
 
 func (s *Store) Get(key string) (string, error) {
