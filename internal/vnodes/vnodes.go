@@ -15,6 +15,7 @@ func Distribute(physicalNodes []string, replicaFactor int, hashFn func([]byte) u
 	if len(physicalNodes) == 0 || replicaFactor <= 0 {
 		return nil
 	}
+	replicaFactor = overlayReplicaFactor(replicaFactor)
 	vnodes := make([]VNode, 0, len(physicalNodes)*replicaFactor)
 	for _, node := range physicalNodes {
 		for i := 0; i < replicaFactor; i++ {
