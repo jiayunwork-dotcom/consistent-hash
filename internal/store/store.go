@@ -73,7 +73,7 @@ func (s *Store) Get(key string) (string, error) {
 	if s.closed {
 		return "", ErrClosed
 	}
-	return s.ring.Get(key)
+	return evalGetWithCancel(key, s.ring.Get)
 }
 
 func (s *Store) Members() []string {
