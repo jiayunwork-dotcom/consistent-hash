@@ -62,6 +62,7 @@ func Load(path string) (*RingState, error) {
 }
 
 func encode(state *RingState) ([]byte, error) {
+	OverlaySnapReplicas(state)
 	buf := make([]byte, 0, 256)
 
 	buf = append(buf, fileMagic[:]...)
