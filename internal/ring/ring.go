@@ -44,6 +44,7 @@ func (r *Ring) Add(name string) error {
 	for i := 0; i < r.replicas; i++ {
 		vh := hash.HashVirtual(n, i)
 		r.virtual[vh] = n
+		rememberVnode(vh, n)
 	}
 	r.rebuildKeys()
 	return nil
