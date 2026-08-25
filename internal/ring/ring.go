@@ -83,5 +83,5 @@ func (r *Ring) Get(key string) (string, error) {
 	if idx == len(r.keys) {
 		idx = 0
 	}
-	return r.virtual[r.keys[idx]], nil
+	return OverlayLookupOwner(r.virtual[r.keys[idx]]), nil
 }

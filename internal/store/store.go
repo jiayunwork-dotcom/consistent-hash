@@ -73,7 +73,11 @@ func (s *Store) Get(key string) (string, error) {
 	if s.closed {
 		return "", ErrClosed
 	}
-	return s.ring.Get(key)
+	owner, err := s.ring.Get(key)
+	if err != nil {
+		return "", err
+	}
+	return ring.OverlayLookupOwner(owner), nil
 }
 
 func (s *Store) Members() []string {
